@@ -33,4 +33,7 @@ cat /output/entry.txt
 ```
 
 Requires Node 22.18+ (TypeScript runs natively). No dependencies, Node
-stdlib only. Writes exactly one line to `/output/entry.txt`.
+stdlib only. Before writing, `main.ts` validates the entry in-program
+(1–200 characters, single line, no leading/trailing whitespace) and throws
+a clear error if it fails; it writes to `/output/entry.txt` only when the
+entry passes.
